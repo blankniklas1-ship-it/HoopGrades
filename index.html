@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoopGrades – Deine NBA-Sammlung</title>
+<style>
+:root{--bg:#0b1020;--panel:#151e33;--panel2:#1d2943;--ink:#f4f6fb;--muted:#aab5ca;--orange:#ff8a24;--line:#34415d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#253b64 0,transparent 36%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,Arial}
+header{padding:22px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020ed;backdrop-filter:blur(12px);z-index:3}
+.brand{font-weight:900;font-size:1.35rem;letter-spacing:.4px}.brand span{color:var(--orange)}nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+button.primary{background:var(--orange);border-color:var(--orange);color:#17120c}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1120px;margin:26px auto;padding:0 18px}.hero{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#1d2b49,#151e33);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0 0 10px}.hero p{color:var(--muted);max-width:650px}.ball{font-size:5rem;filter:drop-shadow(0 10px 20px #0008)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.stat b{font-size:1.7rem;display:block}.stat small,.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab.active{background:var(--orange);color:#17120c;border-color:var(--orange)}
+section.view{display:none}section.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+label{display:block;font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1729;color:var(--ink)}
+.notice{padding:12px 14px;border-left:3px solid var(--orange);background:#292719;border-radius:8px;color:#f6dfbd;margin:12px 0}
+.card{border:1px solid var(--line);background:linear-gradient(155deg,#253653,#121b2e);border-radius:16px;padding:12px;min-height:290px;display:flex;flex-direction:column;gap:7px;position:relative;overflow:hidden}
+.card .portrait{height:135px;border-radius:11px;background:linear-gradient(135deg,#35496a,#111b2d);display:grid;place-items:center;font-size:3.6rem}
+.card h3{margin:2px 0 0;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.88rem}.rarity{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;font-weight:900}
+.r-Selten{border-color:#9aa8bd}.r-Super-selten{border-color:#4bc0a8;box-shadow:inset 0 0 0 1px #4bc0a8}.r-Episch{border-color:#4b91ff;box-shadow:inset 0 0 0 1px #4b91ff}.r-Mythisch{border-color:#b66cff;box-shadow:inset 0 0 0 1px #b66cff}.r-Legendär{border-color:#ffbf47;box-shadow:inset 0 0 0 1px #ffbf47}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.actions button{padding:7px 9px;font-size:.8rem}
+.pack{border:1px dashed #647493;border-radius:18px;padding:22px;text-align:center;background:linear-gradient(145deg,#293b5c,#111b2e)}
+#packCards{margin-top:16px}.gallery{min-height:240px;border:1px dashed #52617d;border-radius:18px;padding:16px;background-color:#10192b;background-image:radial-gradient(#34415d 1px,transparent 1px);background-size:18px 18px}
+.exhibit-card{display:inline-flex;vertical-align:top;margin:8px;cursor:grab;width:150px}.exhibit-card .card{min-height:225px;width:100%}.exhibit-card .portrait{height:75px}
+small.footer{display:block;color:var(--muted);margin:28px 0;text-align:center}
+@media(max-width:600px){header{align-items:flex-start;gap:12px;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style></head>
+<body>
+<header><div class="brand">🏀 Hoop<span>Grades</span></div><nav><button class="tab active" data-tab="noten">Noten</button><button class="tab" data-tab="packs">Päckchen</button><button class="tab" data-tab="sammlung">Sammlung</button><button class="tab" data-tab="ausstellung">Ausstellung</button></nav></header>
+<main>
+<div class="hero"><div><h1>Deine Noten.<br>Deine NBA-Karten.</h1><p>Jede einzelne Note über 4,8 bringt dir ein Päckchen mit fünf Spielerkarten. Sammle deine Favoriten und gestalte deine eigene Basketball-Ausstellung.</p><button class="primary" onclick="showTab('noten')">Jetzt starten</button></div><div class="ball">🏀</div></div>
+<div class="stats"><div class="stat"><b id="packCount">0</b><small>Päckchen verfügbar</small></div><div class="stat"><b id="cardCount">0</b><small>Karten gesammelt</small></div><div class="stat"><b id="gradeCount">0</b><small>Noten über 4,8</small></div></div>
+<div class="tabs"><button class="tab active" data-tab="noten">📸 Noten-Scanner</button><button class="tab" data-tab="packs">🎁 Päckchen öffnen</button><button class="tab" data-tab="sammlung">🃏 Meine Karten</button><button class="tab" data-tab="ausstellung">🏆 Ausstellung</button></div>
+<section id="noten" class="view active">
+<div class="panel"><h2>📸 Deine Note prüfen</h2><p class="muted">Lade ein Foto mit einer einzelnen Note hoch. Das Bild bleibt auf diesem Gerät. Du kannst die erkannte Note kontrollieren, bevor du sie speicherst.</p>
+<div class="notice">Datenschutz: Diese Startversion lädt dein Zeugnis nicht auf einen Server hoch. Die automatische KI-Erkennung ist noch nicht angeschlossen. Bitte gib die erkannte Note selbst ein und kontrolliere sie.</div>
+<label for="gradePhoto">Foto der Note (optional)</label><input id="gradePhoto" type="file" accept="image/*" capture="environment">
+<label for="gradeValue">Erkannte Note</label><input id="gradeValue" type="number" min="1" max="6" step="0.1" placeholder="z. B. 5,2">
+<button class="primary" id="saveGrade">Note überprüfen & speichern</button><p id="gradeMessage" class="muted" aria-live="polite"></p>
+</div></section>
+<section id="packs" class="view"><div class="pack"><div style="font-size:3rem">🎁</div><h2>Dein Basketball-Päckchen</h2><p class="muted">Jedes Päckchen enthält fünf zufällige NBA-Spielerkarten.</p><h3 id="availablePacks">0 Päckchen verfügbar</h3><button class="primary" id="openPack">Päckchen öffnen</button><p id="packMessage" class="muted"></p></div><div id="packCards" class="grid"></div></section>
+<section id="sammlung" class="view"><h2>Meine Kartensammlung</h2><p class="muted">Alle deine gezogenen Karten. Doppelte Karten bleiben erlaubt.</p><div id="collection" class="grid"></div></section>
+<section id="ausstellung" class="view"><h2>Meine Ausstellung</h2><p class="muted">Ziehe Karten aus deiner Sammlung hierher. Auf dem Handy kannst du eine Karte antippen und anschließend „In Ausstellung“ wählen.</p><div class="gallery" id="gallery"><span class="muted">Deine Ausstellung ist noch leer. Füge Karten aus deiner Sammlung hinzu.</span></div><div id="exhibitPool" class="grid" style="margin-top:16px"></div></section>
+<small class="footer">HoopGrades · Private Startversion · Deine Daten werden lokal in diesem Browser gespeichert.</small>
+</main>
+<script>
+const players = [
+["Stephen Curry","Golden State Warriors","PG","30","Legendär"],["LeBron James","Los Angeles Lakers","SF","23","Legendär"],["Nikola Jokić","Denver Nuggets","C","15","Legendär"],["Giannis Antetokounmpo","Milwaukee Bucks","PF","34","Legendär"],["Luka Dončić","Los Angeles Lakers","PG","77","Mythisch"],["Shai Gilgeous-Alexander","Oklahoma City Thunder","PG","2","Mythisch"],["Jayson Tatum","Boston Celtics","SF","0","Mythisch"],["Kevin Durant","Houston Rockets","SF","7","Mythisch"],["Anthony Edwards","Minnesota Timberwolves","SG","5","Episch"],["Victor Wembanyama","San Antonio Spurs","C","1","Mythisch"],["Donovan Mitchell","Cleveland Cavaliers","SG","45","Episch"],["Devin Booker","Phoenix Suns","SG","1","Episch"],["Jaylen Brown","Boston Celtics","SG","7","Episch"],["Tyrese Haliburton","Indiana Pacers","PG","0","Episch"],["Bam Adebayo","Miami Heat","C","13","Super selten"],["Jalen Brunson","New York Knicks","PG","11","Episch"],["Paolo Banchero","Orlando Magic","PF","5","Episch"],["Cade Cunningham","Detroit Pistons","PG","2","Episch"],["LaMelo Ball","Charlotte Hornets","PG","1","Episch"],["Trae Young","Atlanta Hawks","PG","3","Episch"],["Kawhi Leonard","LA Clippers","SF","2","Mythisch"],["James Harden","LA Clippers","PG","1","Mythisch"],["Anthony Davis","Washington Wizards","PF","3","Mythisch"],["Kyrie Irving","Dallas Mavericks","PG","11","Mythisch"],["Jimmy Butler","Golden State Warriors","SF","10","Episch"],["Draymond Green","Golden State Warriors","PF","23","Super selten"],["Klay Thompson","Dallas Mavericks","SG","31","Episch"],["Rudy Gobert","Minnesota Timberwolves","C","27","Super selten"],["Jrue Holiday","Portland Trail Blazers","PG","5","Episch"],["Derrick White","Boston Celtics","SG","9","Episch"],["Michael Jordan","Chicago Bulls (Legende)","SG","23","Legendär"],["Kobe Bryant","Los Angeles Lakers (Legende)","SG","24","Legendär"],["Shaquille O’Neal","Los Angeles Lakers (Legende)","C","34","Legendär"],["Magic Johnson","Los Angeles Lakers (Legende)","PG","32","Legendär"],["Larry Bird","Boston Celtics (Legende)","SF","33","Legendär"],["Tim Duncan","San Antonio Spurs (Legende)","PF","21","Legendär"],["Allen Iverson","Philadelphia 76ers (Legende)","PG","3","Legendär"],["Dirk Nowitzki","Dallas Mavericks (Legende)","PF","41","Legendär"],["Dwyane Wade","Miami Heat (Legende)","SG","3","Legendär"],["Hakeem Olajuwon","Houston Rockets (Legende)","C","34","Legendär"]
+].map((p,i)=>({id:i,name:p[0],team:p[1],pos:p[2],number:p[3],rarity:p[4]}));
+const KEY='hoopgrades_v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{packs:0,grades:[],cards:[],exhibit:[]};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
+function renderStats(){document.getElementById('packCount').textContent=state.packs;document.getElementById('cardCount').textContent=state.cards.length;document.getElementById('gradeCount').textContent=state.grades.filter(x=>x>4.8).length;document.getElementById('availablePacks').textContent=state.packs+' Päckchen verfügbar'}
+function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='sammlung'||id==='ausstellung')renderCards()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.getElementById('saveGrade').onclick=()=>{let v=Number(document.getElementById('gradeValue').value),m=document.getElementById('gradeMessage');if(!v||v<1||v>6){m.textContent='Bitte gib eine gültige Note zwischen 1 und 6 ein.';return}state.grades.push(v);if(v>4.8){state.packs++;m.textContent='🎉 Super! Deine Note '+v+' liegt über 4,8. Du hast ein Päckchen erhalten!'}else m.textContent='Note gespeichert. Für ein Päckchen muss die Note über 4,8 liegen.';document.getElementById('gradeValue').value='';document.getElementById('gradePhoto').value='';save()};
+function cardHTML(c,idx,add=false){return `<article class="card r-${c.rarity.replaceAll(' ','-')}"><div class="portrait">🏀</div><div class="rarity">${c.rarity}</div><h3>${c.name}</h3><p>${c.team}</p><p>Position: ${c.pos} · Nr. ${c.number}</p>${add?`<div class="actions"><button onclick="addExhibit(${idx})">In Ausstellung</button></div>`:''}</article>`}
+document.getElementById('openPack').onclick=()=>{let m=document.getElementById('packMessage'),out=document.getElementById('packCards');if(state.packs<1){m.textContent='Du hast noch kein Päckchen. Sammle zuerst eine Note über 4,8.';return}state.packs--;let pulled=[];for(let i=0;i<5;i++){let p=players[Math.floor(Math.random()*players.length)];pulled.push({...p,uid:Date.now()+'_'+i})}state.cards.push(...pulled);save();m.textContent='Päckchen geöffnet! Deine fünf Karten:';out.innerHTML=pulled.map(c=>cardHTML(c)).join('');renderCards()};
+function renderCards(){document.getElementById('collection').innerHTML=state.cards.length?state.cards.map((c,i)=>cardHTML(c,i,true)).join(''):'<p class="muted">Noch keine Karten gesammelt.</p>';document.getElementById('exhibitPool').innerHTML=state.cards.length?'<h3>Wähle Karten für deine Ausstellung</h3>'+state.cards.map((c,i)=>cardHTML(c,i,true)).join(''):'';document.getElementById('gallery').innerHTML=state.exhibit.length?state.exhibit.map(i=>`<div class="exhibit-card">${cardHTML(state.cards[i])}</div>`).join(''):'<span class="muted">Deine Ausstellung ist noch leer.</span>'}
+window.addExhibit=(i)=>{if(!state.exhibit.includes(i)){state.exhibit.push(i);save();renderCards()}};
+renderStats();renderCards();
+</script></body></html>
