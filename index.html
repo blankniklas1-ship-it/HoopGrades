@@ -16,6 +16,56 @@ main{max-width:1100px;margin:auto;padding:30px 20px 70px}.eyebrow{font-size:11px
 .notice{padding:13px;border-radius:10px;background:#242a32;color:#d9dee5;font-size:12px;line-height:1.5;margin-top:15px}.notice.warn{border:1px solid #75542d;color:#ffd9a8}.hidden{display:none!important}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}input{background:#101419;border:1px solid var(--line);border-radius:8px;padding:12px;color:white;width:100%;max-width:320px}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;color:#7f8894;font-size:11px}
 @media(max-width:700px){header{height:58px}.tag{display:none}main{padding:24px 14px 55px}.panel{padding:17px}.challenge-grid,.cards{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.challenge{padding:13px}.challenge p{min-height:65px}}
+
+/* PREMIUM PACK + TRADING CARD DESIGN */
+.pack-art{height:178px;border-radius:13px;position:relative;overflow:hidden;margin:12px 0;background:
+radial-gradient(circle at 78% 18%,#fff8 0 1px,transparent 3px),
+radial-gradient(circle at 20% 75%,#fff9 0 1px,transparent 3px),
+linear-gradient(130deg,#ff9a3d 0%,#d92e68 35%,#5427a8 68%,#087c9b 100%);
+border:1px solid #f7c477;box-shadow:0 12px 28px #0008,inset 0 0 30px #fff2}
+.pack-art:before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(125deg,transparent 0 22px,#ffffff18 23px 25px);transform:rotate(12deg)}
+.pack-art:after{content:"";position:absolute;left:50%;top:50%;width:145px;height:145px;border:2px solid #fff8;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 12px #ffffff12,0 0 35px #fff8}
+.pack-logo{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-shadow:0 3px 8px #0009}
+.pack-logo strong{font:800 40px 'Barlow Condensed';letter-spacing:3px}
+.pack-logo span{font-size:10px;letter-spacing:3px;font-weight:800}
+.pack-seal{position:absolute;z-index:2;right:12px;bottom:10px;border:1px solid #fff9;border-radius:30px;padding:5px 9px;font-size:9px;font-weight:800;letter-spacing:1px}
+.pack-card{background:linear-gradient(145deg,#313a49,#171b25);padding:14px;border-radius:15px;border:1px solid #697587;box-shadow:0 8px 24px #0005}
+.pack-card .pack-art{height:135px}
+.trading-card{min-height:260px;padding:0;border-radius:15px;overflow:hidden;position:relative;border:2px solid #b5c5d9;background:linear-gradient(155deg,#203c55,#101722 70%);box-shadow:0 12px 25px #0007}
+.trading-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,#ffffff33,transparent 22%),linear-gradient(130deg,transparent 35%,#ffffff12 50%,transparent 65%);pointer-events:none}
+.trading-card .card-top{display:flex;justify-content:space-between;padding:11px 12px;font-size:9px;letter-spacing:1.5px;font-weight:900}
+.trading-card .player-visual{height:125px;display:flex;align-items:center;justify-content:center;position:relative}
+.player-visual .orb{width:105px;height:105px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 25%,#fff8,#ffffff10 32%,#0004 70%),linear-gradient(145deg,#ffb34d,#e64a55 48%,#5634a5);border:2px solid #ffffffa8;box-shadow:0 0 35px #ff9b5a55;font:800 45px 'Barlow Condensed';color:#fff;text-shadow:0 3px 8px #0009}
+.trading-card .card-info{padding:10px 13px 14px;background:linear-gradient(0deg,#080b12eF,#111827d9)}
+.trading-card .card-name{font:800 24px/1 'Barlow Condensed';margin-bottom:5px}
+.trading-card .card-team{font-size:10px;color:#d3dce8}
+.trading-card .card-meta{font-size:9px;color:#aebbc9;margin-top:10px;letter-spacing:.7px}
+.trading-card.legendary{border-color:#f6c85d;background:linear-gradient(145deg,#775020,#1c1720 72%)}
+.trading-card.mythic{border-color:#d88aff;background:linear-gradient(145deg,#572b80,#17172b 72%)}
+.trading-card.epic{border-color:#58c8ed;background:linear-gradient(145deg,#155d82,#151b2b 72%)}
+.trading-card.super{border-color:#b4a5ff;background:linear-gradient(145deg,#494080,#17172b 72%)}
+.trading-card.rare{border-color:#93a9bd;background:linear-gradient(145deg,#3c5268,#151b25 72%)}
+.pack-opening{position:fixed;inset:0;z-index:20;background:#080a0eeF;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.opening-inner{width:min(100%,900px);text-align:center}
+.opening-title{font:800 34px 'Barlow Condensed';letter-spacing:2px;margin:0 0 8px}
+.opening-sub{color:#c0c7d0;font-size:12px;margin-bottom:18px}
+.reveal-pack{width:210px;height:290px;margin:18px auto 22px;animation:packPulse 1.5s ease-in-out infinite;cursor:pointer}
+.reveal-pack .pack-art{height:100%;border-radius:20px}
+.reveal-pack.opening{animation:tearPack .75s forwards}
+@keyframes packPulse{50%{transform:translateY(-7px) rotate(1deg);filter:brightness(1.15)}}
+@keyframes tearPack{0%{transform:scale(1) rotate(0);opacity:1}55%{transform:scale(1.13) rotate(-7deg);filter:brightness(1.8)}100%{transform:scale(.65) rotate(12deg);opacity:0}}
+.revealed-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0}
+.revealed-cards .trading-card{opacity:0;transform:translateY(25px) rotateY(70deg);animation:cardReveal .55s forwards}
+@keyframes cardReveal{to{opacity:1;transform:translateY(0) rotateY(0)}}
+.revealed-cards .trading-card .player-visual{height:95px}
+.revealed-cards .trading-card .orb{width:75px;height:75px;font-size:31px}
+.revealed-cards .trading-card .card-name{font-size:18px}
+.revealed-cards .trading-card .card-info{padding:8px}
+.revealed-cards .trading-card .card-team{font-size:8px}
+.revealed-cards .trading-card .card-meta{font-size:8px}
+.reveal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px}
+@media(max-width:700px){.revealed-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.revealed-cards .trading-card:last-child{grid-column:1 / -1;max-width:calc(50% - 6px);justify-self:center}.reveal-pack{width:175px;height:245px}.opening-title{font-size:29px}}
+
 </style></head><body>
 <header><div class="brand">COURT<span>SIDE</span></div><div class="tag">YOUR CHALLENGE. YOUR COLLECTION.</div></header>
 <main>
@@ -56,11 +106,12 @@ function save(){localStorage.setItem("courtside_state",JSON.stringify(state));re
 function render(){
 $("coinCount").textContent=state.coins;$("packCount").textContent=state.packs.filter(p=>!p.opened).length;$("cardCount").textContent=state.cards.length;
 $("challengeList").innerHTML=challenges.map((c,i)=>{let done=state.claims[today()]?.includes(i);return `<article class="challenge ${done?'done':''}"><h3>${String(i+1).padStart(2,"0")} · ${c[0]}</h3><p>${c[1]}</p><div class="coins">+${c[2]} COINS</div><button ${done?'disabled':''} onclick="claim(${i})">${done?'Heute erledigt':'Challenge erledigt'}</button></article>`}).join("");
-$("packsList").innerHTML=state.packs.map((p,i)=>`<article class="card"><div class="rarity">COURTSIDE PACK</div><div class="player">FIVE<br>CARDS</div><div class="team">Ein Päckchen · 5 Karten</div><div class="actions"><button ${p.opened?'disabled':''} onclick="openPack(${i})">${p.opened?'Geöffnet':'Päckchen öffnen'}</button></div></article>`).join("")||'<p class="muted">Du hast noch keine Päckchen. Verdiene Coins bei den Challenges.</p>';
-$("collectionList").innerHTML=state.cards.map(c=>`<article class="card"><div class="rarity">${c[3].toUpperCase()}</div><div class="player">${c[0]}</div><div class="team">${c[1]}</div><div class="meta">${c[2]}</div></article>`).join("")||'<p class="muted">Deine Sammlung ist noch leer.</p>';
+$("packsList").innerHTML=state.packs.map((p,i)=>`<article class="pack-card"><div class="rarity">COURTSIDE · PREMIUM DROP</div><div class="pack-art"><div class="pack-logo"><span>NBA TRADING CARDS</span><strong>COURTSIDE</strong><span>FIVE CARD PACK</span></div><div class="pack-seal">5 CARDS</div></div><div class="team">${p.opened?'Bereits geöffnet':'Ein Päckchen · fünf Überraschungen'}</div><div class="actions"><button class="primary" ${p.opened?'disabled':''} onclick="openPack(${i})">${p.opened?'Geöffnet':'✦ Päckchen aufreissen'}</button></div></article>`).join("")||'<p class="muted">Du hast noch keine Päckchen. Verdiene Coins bei den Challenges.</p>';
+$("collectionList").innerHTML=state.cards.map(c=>cardHTML(c)).join("")||'<p class="muted">Deine Sammlung ist noch leer.</p>';
 }
 function claim(i){let d=today();state.claims[d]??=[];if(state.claims[d].includes(i))return;state.claims[d].push(i);state.coins+=challenges[i][2];save()}
-function openPack(i){let p=state.packs[i];if(!p||p.opened)return;let draw=[...players].sort(()=>Math.random()-.5).slice(0,5);state.cards.push(...draw);p.opened=true;save();alert("Päckchen geöffnet! Fünf Karten wurden deiner Sammlung hinzugefügt.")}
+function cardHTML(c,delay=0){let tier={"Legendär":"legendary","Mythisch":"mythic","Episch":"epic","Super selten":"super","Selten":"rare"}[c[3]]||"rare";let initials=c[0].split(" ").map(x=>x[0]).slice(0,2).join("");return `<article class="trading-card ${tier}" style="animation-delay:${delay}s"><div class="card-top"><span>COURTSIDE</span><span>${c[3].toUpperCase()}</span></div><div class="player-visual"><div class="orb">${initials}</div></div><div class="card-info"><div class="card-name">${c[0]}</div><div class="card-team">${c[1]}</div><div class="card-meta">${c[2]} · NBA COLLECTION</div></div></article>`}
+function openPack(i){let p=state.packs[i];if(!p||p.opened)return;let draw=[...players].sort(()=>Math.random()-.5).slice(0,5);p.opened=true;save();let layer=document.createElement("div");layer.className="pack-opening";layer.innerHTML=`<div class="opening-inner"><h2 class="opening-title">DEIN COURTSIDE PACK</h2><p class="opening-sub">Ein kleines Stück NBA-Magie wartet auf dich.</p><div class="reveal-pack" id="revealPack"><div class="pack-art"><div class="pack-logo"><span>NBA TRADING CARDS</span><strong>COURTSIDE</strong><span>FIVE CARD PACK</span></div><div class="pack-seal">LIMITED DROP</div></div></div><p class="muted" id="revealHint">Tippe auf das Päckchen, um es zu öffnen.</p><div class="revealed-cards" id="revealedCards"></div><div class="reveal-actions hidden" id="revealActions"><button class="primary" id="collectCards">Alle 5 Karten einsammeln</button></div><button id="closeReveal" class="hidden">Schliessen</button></div>`;document.body.appendChild(layer);let reveal=()=>{let pack=layer.querySelector("#revealPack");if(pack.dataset.done)return;pack.dataset.done="1";pack.classList.add("opening");layer.querySelector("#revealHint").textContent="PACK OPENING …";setTimeout(()=>{layer.querySelector("#revealPack").classList.add("hidden");layer.querySelector("#revealHint").textContent="DEINE FÜNF KARTEN SIND DA!";layer.querySelector("#revealedCards").innerHTML=draw.map((c,n)=>cardHTML(c,n*.16)).join("");layer.querySelector("#revealActions").classList.remove("hidden")},650)};layer.querySelector("#revealPack").onclick=reveal;layer.querySelector("#collectCards").onclick=()=>{state.cards.push(...draw);save();layer.remove()};layer.querySelector("#closeReveal").onclick=()=>layer.remove()}
 $("buyPack").onclick=()=>{if(state.coins<100){alert("Du brauchst noch "+(100-state.coins)+" Coins.");return}state.coins-=100;state.packs.push({opened:false,created:Date.now()});save()};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
 $("redeemCode").onclick=()=>{let code=$("adminCode").value.trim();if(code==="COURTSIDE-OWNER-26"){state.packs.push({opened:false,created:Date.now(),admin:true});save();$("adminStatus").textContent="Admin-Code akzeptiert: Ein kostenloses Päckchen wurde hinzugefügt.";$("adminStatus").className="notice";$("adminCode").value=""}else{$("adminStatus").textContent="Der Code ist nicht korrekt.";$("adminStatus").className="notice warn"}};
